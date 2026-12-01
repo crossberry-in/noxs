@@ -21,6 +21,7 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.view.Gravity
 import android.view.View
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.PopupMenu
 import android.widget.TextView
@@ -185,27 +186,48 @@ class TerminalActivity : AppCompatActivity(), TerminalSessionClient {
         binding.btnNewSession.setOnClickListener { newSession(root = false) }
         binding.btnNewRoot.setOnClickListener { newSession(root = true) }
 
-        // Visible action bar: primary actions; everything else lives in the
-        // overflow menus so buttons never clip on narrow screens.
-        binding.btnActionNewShell.setOnClickListener { newSession(root = false) }
-        binding.btnActionNewRoot.setOnClickListener { newSession(root = true) }
-        binding.btnActionActivity.setOnClickListener { startActivity(Intent(this, ActivityCenterActivity::class.java)) }
-        binding.btnActionActivity.setOnLongClickListener {
-            val id = current?.activityId
-            if (id != null) toggleFloatingPanel(id) else {
-                Toast.makeText(this, R.string.activity_none, Toast.LENGTH_SHORT).show()
-            }
-            true
-        }
+        // Terminal toolbar: scroll · copy · paste · search · font controls;
+        // everything else lives in the overflow menus so buttons never clip
+        // on narrow screens.
+        binding.btnActionScrollUp.setOnClickListener { binding.terminal.scrollPageUp() }
+        binding.btnActionScrollDown.setOnClickListener { binding.terminal.scrollPageDown() }
         binding.btnActionCopy.setOnClickListener { copyTerminalText() }
         binding.btnActionPaste.setOnClickListener { pasteIntoShell() }
+        binding.btnActionSearch.setOnClickListener { toggleSearchBar() }
+        binding.btnActionFontDown.setOnClickListener { binding.terminal.nudgeFontSize(-1f) }
+        binding.btnActionFontUp.setOnClickListener { binding.terminal.nudgeFontSize(1f) }
         binding.btnActionMore.setOnClickListener { showActionsMenu(it) }
         binding.btnHeaderMore.setOnClickListener { showHeaderMenu(it) }
         applyHeaderStatsVisibility()
 
+        // Bottom navigation: Terminal · Sessions · Tools · Settings. The
+        // terminal itself stays mounted — switching sections never restarts
+        // a shell (sessions live in the process-wide RuntimeHolder).
+        binding.navBottomTerminal.setOnClickListener { selectBottomNav(binding.navBottomTerminal) }
+        binding.navBottomSessions.setOnClickListener {
+            selectBottomNav(binding.navBottomSessions)
+            binding.drawer.openDrawer(GravityCompat.START)
+        }
+        binding.navBottomTools.setOnClickListener {
+            selectBottomNav(binding.navBottomTerminal)
+            startActivity(Intent(this, ToolsActivity::class.java))
+        }
+        binding.navBottomSettings.setOnClickListener {
+            selectBottomNav(binding.navBottomTerminal)
+            startActivity(Intent(this, SettingsActivity::class.java))
+        }
+        selectBottomNav(binding.navBottomTerminal)
+
         // Drawer: stay on the terminal
         binding.navTerminal.setOnClickListener {
             binding.drawer.closeDrawer(GravityCompat.START)
+            selectBottomNav(binding.navBottomTerminal)
+        }
+
+        // Drawer: unified tools dashboard (grid of the real manager screens).
+        binding.navTools.setOnClickListener {
+            binding.drawer.closeDrawer(GravityCompat.START)
+            startActivity(Intent(this, ToolsActivity::class.java))
         }
 
         // Drawer: managers. nav_noxos opens the NoxOS emulator window, which
@@ -219,6 +241,7 @@ class TerminalActivity : AppCompatActivity(), TerminalSessionClient {
             binding.navPackages to PackageManagerActivity::class.java,
             binding.navUsers to UserManagerActivity::class.java,
             binding.navActivity to ActivityCenterActivity::class.java,
+            // nav_tools is wired above (closes the drawer first).
             binding.navProcesses to ProcessManagerActivity::class.java,
             binding.navServices to ServiceManagerActivity::class.java,
             binding.navEnv to EnvVarsActivity::class.java,
@@ -248,6 +271,10 @@ class TerminalActivity : AppCompatActivity(), TerminalSessionClient {
         }
         binding.btnTerminalLatest.setOnClickListener { binding.terminal.scrollToBottom() }
         binding.extraKeys.terminalView = binding.terminal
+        // Keyboard haptics: optional, off by default kept ON here to match the
+        // settings default; applied live when the setting changes (onResume).
+        binding.extraKeys.hapticFeedbackEnabled =
+            getSharedPreferences(PREFS_SETTINGS, Context.MODE_PRIVATE).getBoolean(PREF_HAPTIC_KEYS, true)
 
         // Terminal UX upgrade: persisted settings, search, indicator
         applyTerminalSettings()
@@ -290,6 +317,28 @@ class TerminalActivity : AppCompatActivity(), TerminalSessionClient {
 
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
+        // Home dashboard: focus an existing session by label (validated below).
+        intent?.getStringExtra(EXTRA_FOCUS_SESSION)?.let { label ->
+            intent.removeExtra(EXTRA_FOCUS_SESSION)
+            val entry = sessionManager?.sessions?.value?.firstOrNull { it.label == label }
+            if (entry != null) {
+                current = entry
+                attachCurrent()
+                binding.drawer.closeDrawer(GravityCompat.START)
+            }
+        }
+        // Home dashboard "+ New session": create one user shell. When no
+        // session exists yet the auto-create path already makes one, so the
+        // flag is consumed without creating a duplicate.
+        if (intent?.getBooleanExtra(EXTRA_NEW_SESSION, false) == true) {
+            intent.removeExtra(EXTRA_NEW_SESSION)
+            val mgr = sessionManager ?: RuntimeHolder.sessions
+            if (mgr != null && mgr.sessions.value.isNotEmpty()) {
+                newSession(root = false)
+            } else {
+                autoCreatePending = true
+            }
+        }
         // Notification "Open" lands here: focus the tapped activity and raise
         // the floating status panel over the terminal.
         intent?.getStringExtra(NoxsService.EXTRA_FOCUS_ACTIVITY)?.let { activityId ->
@@ -462,6 +511,28 @@ class TerminalActivity : AppCompatActivity(), TerminalSessionClient {
     /** Secondary statistics row expanded via the header overflow menu. */
     private var statsRowExpanded = false
 
+    /** Highlights the active bottom-navigation item (accent icon + label). */
+    private fun selectBottomNav(active: View) {
+        val items = listOf(
+            binding.navBottomTerminal, binding.navBottomSessions,
+            binding.navBottomTools, binding.navBottomSettings
+        )
+        items.forEach { item ->
+            val isActive = item === active
+            item.findViewById<ImageView>(R.id.nav_bottom_icon)?.setColorFilter(
+                ContextCompat.getColor(this, if (isActive) R.color.noxs_accent else R.color.noxs_text_dim)
+            )
+            item.findViewById<TextView>(R.id.nav_bottom_label)?.setTextColor(
+                ContextCompat.getColor(this, if (isActive) R.color.noxs_accent else R.color.noxs_text_dim)
+            )
+        }
+    }
+
+    /** Keeps the toolbar font-size indicator in sync with the live renderer. */
+    private fun refreshFontSizeIndicator() {
+        binding.tvFontSize.text = "${binding.terminal.currentFontSizeSp().toInt()}sp"
+    }
+
     private fun toggleFullscreen() {
         fullscreenMode = !fullscreenMode
         applyFullscreenUi()
@@ -491,6 +562,7 @@ class TerminalActivity : AppCompatActivity(), TerminalSessionClient {
             if (!fullscreenMode && terminalSettings.showToolbar) View.VISIBLE else View.GONE
         binding.extraKeys.visibility =
             if (!fullscreenMode && terminalSettings.showExtraKeys) View.VISIBLE else View.GONE
+        binding.bottomNav.visibility = chrome
         WindowCompat.setDecorFitsSystemWindows(window, !fullscreenMode)
         val controller = WindowInsetsControllerCompat(window, binding.root)
         if (fullscreenMode) {
@@ -526,8 +598,10 @@ class TerminalActivity : AppCompatActivity(), TerminalSessionClient {
     private fun applyTerminalSettings() {
         terminalSettings = TerminalSettingsStore.load(AndroidTerminalPrefs.from(this))
         binding.terminal.applyAppearance(terminalSettings.toAppearance())
+        refreshFontSizeIndicator()
         binding.terminal.onFontSizeChanged = { sp ->
             TerminalSettingsStore.putInt(AndroidTerminalPrefs.from(this), "terminal.fontSize", sp.toInt())
+            binding.tvFontSize.text = "${sp.toInt()}sp"
         }
         binding.actionsScroll.visibility =
             if (terminalSettings.showToolbar) View.VISIBLE else View.GONE
@@ -749,6 +823,9 @@ class TerminalActivity : AppCompatActivity(), TerminalSessionClient {
 
     override fun onStart() {
         super.onStart()
+        // Re-read keyboard haptics so Settings changes apply without restart.
+        binding.extraKeys.hapticFeedbackEnabled =
+            getSharedPreferences(PREFS_SETTINGS, Context.MODE_PRIVATE).getBoolean(PREF_HAPTIC_KEYS, true)
         if (::storageBridge.isInitialized && paths.isInstalled()) {
             startStorageObserver()
             startBridgeObserver()
@@ -2092,6 +2169,7 @@ class TerminalActivity : AppCompatActivity(), TerminalSessionClient {
         const val STATE_STORAGE_CATEGORY = "storage_category"
         const val PREFS_SETTINGS = "noxs_settings"
         const val PREF_HEADER_STATS = "header_stats"
+        const val PREF_HAPTIC_KEYS = "haptic_keys"
         const val WEBSITE_URL = "https://crossberry.vercel.app"
         const val SUPPORT_EMAIL = "mailto:crossberryweb@gmail.com"
         const val SHUTDOWN_GRACE_MS = 3_000L
@@ -2099,20 +2177,26 @@ class TerminalActivity : AppCompatActivity(), TerminalSessionClient {
         /** NXEditor → TerminalActivity: open a NEW session at this guest cwd. */
         const val EXTRA_NEW_SESSION_CWD = "noxs.extra.NEW_SESSION_CWD"
 
+        /** Home dashboard → TerminalActivity: create a new user shell. */
+        const val EXTRA_NEW_SESSION = "noxs.extra.NEW_SESSION"
+
+        /** Home dashboard → TerminalActivity: attach to this session label. */
+        const val EXTRA_FOCUS_SESSION = "noxs.extra.FOCUS_SESSION"
+
         /** Terminal tab the NXEditor workspace can jump to (validated cwd). */
         fun openAt(context: Context, cwd: String): Intent =
             Intent(context, TerminalActivity::class.java)
                 .putExtra(EXTRA_NEW_SESSION_CWD, cwd)
 
         // Noxs design-system colors (mirror res/values/colors.xml).
-        private val ACCENT = 0xFF20D866.toInt()
+        private val ACCENT = 0xFF20E879.toInt()
         private val ON_ACCENT = 0xFF04150A.toInt()
-        private val ELEVATED = 0xFF222222.toInt()
-        private val BORDER = 0xFF303030.toInt()
-        private val WARN_TEXT = 0xFFFFB020.toInt()
-        private val WARN_BORDER = 0xFF7A5613.toInt()
-        private val TEXT_WHITE = 0xFFFFFFFF.toInt()
-        private val DIM_TEXT = 0xFFAAAAAA.toInt()
+        private val ELEVATED = 0xFF1A2025.toInt()
+        private val BORDER = 0xFF28312F.toInt()
+        private val WARN_TEXT = 0xFFFFB74D.toInt()
+        private val WARN_BORDER = 0xFF7A5A21.toInt()
+        private val TEXT_WHITE = 0xFFE7EDF0.toInt()
+        private val DIM_TEXT = 0xFF89949D.toInt()
 
         const val NEW_SHELL = 300
         const val NEW_ROOT = 301

@@ -23,21 +23,72 @@
         <item name="colorOnErrorContainer">@color/noxs_on_error_container</item>
         <item name="colorOutline">@color/noxs_outline</item>
         <item name="colorOutlineVariant">@color/noxs_border</item>
+        <!-- Shape system: cards 16dp, buttons 12dp, dialogs 20dp, controls 10dp -->
+        <item name="shapeAppearanceSmallComponent">@style/Shape.Noxs.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/Shape.Noxs.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/Shape.Noxs.Large</item>
         <item name="android:colorAccent">@color/noxs_accent</item>
         <item name="android:colorBackground">@color/noxs_background</item>
         <item name="android:statusBarColor">@color/noxs_background</item>
         <item name="android:navigationBarColor">@color/noxs_background</item>
         <item name="android:windowLightStatusBar">false</item>
+        <!-- Lightweight, respectful screen transitions -->
+        <item name="android:activityOpenEnterAnimation">@anim/noxs_slide_in_right</item>
+        <item name="android:activityOpenExitAnimation">@anim/noxs_slide_out_left</item>
+        <item name="android:activityCloseEnterAnimation">@anim/noxs_slide_in_left</item>
+        <item name="android:activityCloseExitAnimation">@anim/noxs_slide_out_right</item>
+    </style>
+
+    <!-- Shape tokens -->
+    <style name="Shape.Noxs.Small" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">10dp</item>
+    </style>
+
+    <style name="Shape.Noxs.Medium" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="Shape.Noxs.Large" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+    </style>
+
+    <!-- Primary button: 12dp radius, green accent, dark text -->
+    <style name="Widget.Noxs.Button" parent="Widget.Material3.Button">
+        <item name="android:textColor">@color/noxs_on_accent</item>
+        <item name="backgroundTint">@color/noxs_accent</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <style name="Widget.Noxs.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:textColor">@color/noxs_accent</item>
+        <item name="strokeColor">@color/noxs_border</item>
+        <item name="android:stateListAnimator">@null</item>
     </style>
 
     <!-- Typography -->
     <style name="Text.Noxs.Title" parent="TextAppearance.Material3.HeadlineMedium">
         <item name="android:textColor">@color/noxs_text</item>
         <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="Text.Noxs.SectionTitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">@color/noxs_text</item>
+        <item name="android:textStyle">bold</item>
     </style>
 
     <style name="Text.Noxs.Body" parent="TextAppearance.Material3.BodyMedium">
         <item name="android:textColor">@color/noxs_text_dim</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+
+    <style name="Text.Noxs.Caption" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textColor">@color/noxs_text_dim</item>
+        <item name="android:letterSpacing">0.08</item>
     </style>
 
     <style name="Text.Noxs.Mono" parent="TextAppearance.Material3.BodySmall">
@@ -82,6 +133,73 @@
         <item name="android:layout_marginStart">16dp</item>
         <item name="android:textColor">@color/noxs_text</item>
         <item name="android:textSize">14sp</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <!-- Bottom navigation items: icon + label, active tint green -->
+    <style name="Text.Noxs.BottomNav" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="Text.Noxs.BottomNavIcon" parent="">
+        <item name="android:layout_width">22dp</item>
+        <item name="android:layout_height">22dp</item>
+        <item name="android:tint">@color/noxs_text_dim</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="Text.Noxs.BottomNavLabel" parent="Text.Noxs.Caption">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <!-- Dashboard quick-action tile -->
+    <style name="TileButton" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:background">@drawable/bg_noxs_quick_action</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+
+    <style name="TileIcon" parent="">
+        <item name="android:layout_width">24dp</item>
+        <item name="android:layout_height">24dp</item>
+        <item name="android:tint">@color/noxs_accent</item>
+    </style>
+
+    <style name="TileLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:textColor">@color/noxs_text</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <!-- Dashboard quick-action tile text -->
+    <style name="Text.Noxs.Tile" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/noxs_text</item>
+        <item name="android:textSize">12sp</item>
         <item name="android:maxLines">1</item>
     </style>
 </resources>

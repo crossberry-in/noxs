@@ -9,6 +9,65 @@
     <string name="welcome_open_terminal">Open terminal</string>
     <string name="welcome_disclaimer">Your Linux environment stays within Noxs. Start when you’re ready.</string>
 
+    <!-- Home dashboard -->
+    <string name="brand_noxs_linux">NOXS LINUX</string>
+    <string name="network_online">Online</string>
+    <string name="network_offline">Offline</string>
+    <string name="dashboard_system">System overview</string>
+    <string name="dashboard_cpu">CPU</string>
+    <string name="dashboard_ram">RAM</string>
+    <string name="dashboard_storage">Storage</string>
+    <string name="dashboard_sessions">Sessions</string>
+    <string name="dashboard_new_session">+ New session</string>
+    <string name="dashboard_sessions_empty">No active sessions.\nStart one below or from the terminal.</string>
+    <string name="dashboard_quick_actions">Quick actions</string>
+    <string name="dashboard_env_line">%1$s %2$s · %3$s</string>
+    <string name="dashboard_storage_value">%1$d MB · limit %2$d MB</string>
+    <string name="dashboard_mem_value">%1$d/%2$d MB</string>
+    <string name="dashboard_session_status_running">Running</string>
+    <string name="dashboard_session_status_exited_fmt">Exited (code %1$d)</string>
+    <string name="dashboard_env_status_ready">Ready</string>
+    <string name="dashboard_session_hint">Tap to attach · long-press for options</string>
+    <string name="dashboard_session_close">Close session</string>
+    <string name="dashboard_session_open">Open terminal</string>
+    <string name="dashboard_env_not_installed">No Linux environment installed yet.</string>
+    <string name="dashboard_env_cta">Set up your Linux environment</string>
+    <string name="dashboard_session_quota">Session quota reached (%1$d)</string>
+
+    <!-- Terminal toolbar + bottom navigation -->
+    <string name="terminal_scroll_up">Scroll up</string>
+    <string name="terminal_scroll_down">Scroll down</string>
+    <string name="terminal_font_size">Font size</string>
+    <string name="bottom_nav_terminal">Terminal</string>
+    <string name="bottom_nav_sessions">Sessions</string>
+    <string name="bottom_nav_tools">Tools</string>
+    <string name="bottom_nav_settings">Settings</string>
+    <string name="drawer_sessions_subtitle">Sessions &amp; destinations</string>
+
+    <!-- Tools dashboard -->
+    <string name="tools_title">Developer tools</string>
+    <string name="tools_subtitle">Everything the Noxs workstation ships with</string>
+    <string name="tools_files_desc">Browse and manage Linux files</string>
+    <string name="tools_packages_desc">APT packages, search &amp; install</string>
+    <string name="tools_editor_desc">code-server (VS Code) workspace</string>
+    <string name="tools_processes_desc">Inspect and stop processes</string>
+    <string name="tools_plugins_desc">Plugin store and management</string>
+    <string name="tools_services_desc">Systemd services inside the sandbox</string>
+    <string name="tools_env_desc">Environment variables</string>
+    <string name="tools_storage_desc">Rootfs storage usage</string>
+    <string name="tools_users_desc">Linux user accounts</string>
+    <string name="tools_security_desc">Permissions and isolation</string>
+    <string name="tools_activity_desc">Background activity monitor</string>
+    <string name="tools_diagnostics_desc">Runtime health checks</string>
+    <string name="tools_noxos_desc">NoxOS emulator window</string>
+    <string name="tools_account_desc">NxMirror account</string>
+    <string name="tools_terminal_settings_desc">Font, scroll, keyboard</string>
+
+    <!-- Header status descriptions -->
+    <string name="status_session_desc">Current session</string>
+    <string name="status_cpu_desc">CPU usage</string>
+    <string name="status_mem_desc">Memory usage</string>
+
     <!-- Setup -->
     <string name="title_setup">Noxs</string>
     <string name="setup_subtitle">Set up your Linux environment</string>
@@ -179,6 +238,8 @@
     <string name="settings_font_size">Font size</string>
     <string name="settings_scrollback">Scrollback lines</string>
     <string name="settings_extra_keys">Show extra keys row</string>
+    <string name="settings_haptic_keys">Keyboard haptic feedback</string>
+    <string name="settings_haptic_keys_desc">Vibrate lightly when extra keys are tapped</string>
     <string name="settings_volume_keys">Volume keys as arrows</string>
     <string name="settings_bell">Audible bell</string>
     <string name="settings_section_background">Background</string>

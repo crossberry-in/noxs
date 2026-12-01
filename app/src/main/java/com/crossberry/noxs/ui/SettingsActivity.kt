@@ -42,7 +42,7 @@ class SettingsActivity : AppCompatActivity() {
     private lateinit var paths: NoxsPaths
 
     // Icon badge tints (spec §4: colored containers, consistent family).
-    private val tintGreen = 0xFF16D66A.toInt()
+    private val tintGreen = 0xFF20E879.toInt()
     private val tintBlue = 0xFF3D8BFF.toInt()
     private val tintPurple = 0xFF9B6BFF.toInt()
     private val tintOrange = 0xFFFF9A3D.toInt()
@@ -94,17 +94,17 @@ class SettingsActivity : AppCompatActivity() {
             }
             val hint = TextView(this).apply {
                 text = subtitle
-                setTextColor(0xFFA5B1C2.toInt())
+                setTextColor(0xFF89949D.toInt())
                 textSize = 13f
             }
             val input = EditText(this).apply {
                 setText(current)
                 inputType = InputType.TYPE_CLASS_NUMBER
-                setTextColor(0xFFF5F7FA.toInt())
+                setTextColor(0xFFE7EDF0.toInt())
                 selectAll()
             }
             val error = TextView(this).apply {
-                setTextColor(0xFFFF5B67.toInt())
+                setTextColor(0xFFFF5252.toInt())
                 textSize = 13f
                 visibility = View.GONE
                 setPadding(0, dp(6), 0, 0)
@@ -146,18 +146,18 @@ class SettingsActivity : AppCompatActivity() {
             }
             val note = TextView(this).apply {
                 text = getString(R.string.settings_url_note)
-                setTextColor(0xFFA5B1C2.toInt())
+                setTextColor(0xFF89949D.toInt())
                 textSize = 13f
             }
             val input = EditText(this).apply {
                 setText(current)
                 inputType = InputType.TYPE_TEXT_VARIATION_URI
                 setSingleLine(true)
-                setTextColor(0xFFF5F7FA.toInt())
+                setTextColor(0xFFE7EDF0.toInt())
                 hint = "https://example.com/rootfs.tar.gz"
             }
             val error = TextView(this).apply {
-                setTextColor(0xFFFF5B67.toInt())
+                setTextColor(0xFFFF5252.toInt())
                 textSize = 13f
                 visibility = View.GONE
                 setPadding(0, dp(6), 0, 0)
@@ -222,7 +222,7 @@ class SettingsActivity : AppCompatActivity() {
             }
             val note = TextView(this).apply {
                 text = getString(R.string.settings_dns_note)
-                setTextColor(0xFFA5B1C2.toInt())
+                setTextColor(0xFF89949D.toInt())
                 textSize = 13f
             }
             val input = EditText(this).apply {
@@ -230,12 +230,12 @@ class SettingsActivity : AppCompatActivity() {
                 inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
                 minLines = 4
                 gravity = Gravity.TOP
-                setTextColor(0xFFF5F7FA.toInt())
+                setTextColor(0xFFE7EDF0.toInt())
                 typeface = Typeface.MONOSPACE
                 hint = getString(R.string.settings_dns_hint)
             }
             val error = TextView(this).apply {
-                setTextColor(0xFFFF5B67.toInt())
+                setTextColor(0xFFFF5252.toInt())
                 textSize = 13f
                 visibility = View.GONE
                 setPadding(0, dp(6), 0, 0)
@@ -424,6 +424,12 @@ class SettingsActivity : AppCompatActivity() {
                 getString(R.string.settings_extra_keys_desc),
                 prefs.getBoolean("extra_keys", true)
             ) { prefs.edit().putBoolean("extra_keys", it).apply() },
+            SettingsWidgets.switchRow(
+                this, R.drawable.ic_settings_keyboard, tintGreen,
+                getString(R.string.settings_haptic_keys),
+                getString(R.string.settings_haptic_keys_desc),
+                prefs.getBoolean("haptic_keys", true)
+            ) { prefs.edit().putBoolean("haptic_keys", it).apply() },
             SettingsWidgets.switchRow(
                 this, R.drawable.ic_settings_volume, tintBlue,
                 getString(R.string.settings_volume_keys),

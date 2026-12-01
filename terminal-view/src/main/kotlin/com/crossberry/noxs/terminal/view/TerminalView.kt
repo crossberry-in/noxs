@@ -900,6 +900,32 @@ class TerminalView @JvmOverloads constructor(
         invalidate()
     }
 
+    /** Toolbar page-up: scrolls the viewport one screen towards older output. */
+    fun scrollPageUp() {
+        scroller.abortAnimation()
+        val emu = session?.emulator ?: return
+        synchronized(emu) {
+            val rows = visibleRowCount(emu.buffer)
+            viewport.scrollByRows(-rows, emu.buffer, rows)
+        }
+        scrollModel.onUserScroll(false)
+        notifyScrollState()
+        invalidate()
+    }
+
+    /** Toolbar page-down: scrolls one screen towards the live bottom, never past it. */
+    fun scrollPageDown() {
+        scroller.abortAnimation()
+        val emu = session?.emulator ?: return
+        synchronized(emu) {
+            val rows = visibleRowCount(emu.buffer)
+            viewport.scrollByRows(rows, emu.buffer, rows)
+        }
+        scrollModel.onUserScroll(true)
+        notifyScrollState()
+        invalidate()
+    }
+
     fun sendBytes(data: ByteArray) {
         if (ctrlLatch && data.size == 1) {
             val ch = data[0].toInt() and 0xff

@@ -28,17 +28,17 @@ import com.crossberry.noxs.runtime.NoxsDockerDoctorJson
 object DiagnosticsWidgets {
 
     // Palette — glass surfaces over the settings navy canvas (colors.xml).
-    private val CANVAS = 0xFF050B14.toInt()
-    private val GLASS = 0xCC0D1725.toInt()
-    private val GLASS_ELEVATED = 0xE6162335.toInt()
+    private val CANVAS = 0xFF080A0C.toInt()
+    private val GLASS = 0xCC111519.toInt()
+    private val GLASS_ELEVATED = 0xE61A2025.toInt()
     private val HAIRLINE = 0x26FFFFFF
-    private val TEXT = 0xFFF5F7FA.toInt()
-    private val TEXT_SECONDARY = 0xFFA5B1C2.toInt()
-    private val DIVIDER = 0xFF243347.toInt()
-    private val ACCENT = 0xFF16D66A.toInt()
-    private val WARN = 0xFFFFB020.toInt()
-    private val ERROR = 0xFFFF5B67.toInt()
-    private val UNKNOWN = 0xFF626B78.toInt()
+    private val TEXT = 0xFFE7EDF0.toInt()
+    private val TEXT_SECONDARY = 0xFF89949D.toInt()
+    private val DIVIDER = 0xFF28312F.toInt()
+    private val ACCENT = 0xFF20E879.toInt()
+    private val WARN = 0xFFFFB74D.toInt()
+    private val ERROR = 0xFFFF5252.toInt()
+    private val UNKNOWN = 0xFF5E6A72.toInt()
     private val RIPPLE = 0x24FFFFFF
 
     const val CARD_RADIUS_DP = 22

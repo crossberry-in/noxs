@@ -1,64 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Noxs design system — mobile-first dark palette.
-  Backgrounds are layered: pure black canvas, #111111 panels, #191919
-  navigation, #222222 elevated surfaces, #303030 borders. The single accent
-  (#20D866) marks interactive/positive state; warning and error are reserved
-  for session/exit states and destructive actions.
+  Noxs design system — NOXS LINUX premium workstation palette.
+
+  Layered surfaces on a near-black canvas with a cool green accent:
+  background #080A0C → primary surface #111519 → secondary surface #171D22
+  → elevated surface #1A2025, separated by #28312F borders. The primary
+  green (#20E879) marks interactive/positive state, the secondary green
+  (#00BFA5) marks secondary highlights; warning and error are reserved for
+  session/exit states and destructive actions.
+
+  Every legacy color key is preserved (same names, new values) so the whole
+  app — XML layouts and programmatic widgets — re-skins from this one file.
 -->
 <resources>
     <!-- Surfaces -->
-    <color name="noxs_background">#FF000000</color>
-    <color name="noxs_panel">#FF111111</color>
-    <color name="noxs_nav">#FF191919</color>
-    <color name="noxs_elevated">#FF222222</color>
-    <color name="noxs_border">#FF303030</color>
+    <color name="noxs_background">#FF080A0C</color>
+    <color name="noxs_panel">#FF111519</color>
+    <color name="noxs_nav">#FF171D22</color>
+    <color name="noxs_elevated">#FF1A2025</color>
+    <color name="noxs_border">#FF28312F</color>
     <!-- Compatibility aliases used across the existing layouts -->
-    <color name="noxs_surface">#FF111111</color>
-    <color name="noxs_surface_alt">#FF191919</color>
-    <color name="noxs_surface_variant">#FF222222</color>
+    <color name="noxs_surface">#FF111519</color>
+    <color name="noxs_surface_alt">#FF171D22</color>
+    <color name="noxs_surface_variant">#FF1A2025</color>
 
     <!-- Text -->
-    <color name="noxs_primary">#FF20D866</color>
+    <color name="noxs_primary">#FF20E879</color>
     <color name="noxs_on_primary">#FF04150A</color>
-    <color name="noxs_primary_container">#FF222222</color>
-    <color name="noxs_on_primary_container">#FFFFFFFF</color>
-    <color name="noxs_secondary">#FFAAAAAA</color>
-    <color name="noxs_on_secondary">#FF111111</color>
-    <color name="noxs_secondary_container">#FF303030</color>
-    <color name="noxs_on_secondary_container">#FFE2E2E2</color>
-    <color name="noxs_tertiary">#FF8A8A8A</color>
-    <color name="noxs_on_tertiary">#FF111111</color>
-    <color name="noxs_tertiary_container">#FF2A2A2A</color>
-    <color name="noxs_on_tertiary_container">#FFF5F5F5</color>
-    <color name="noxs_text">#FFFFFFFF</color>
-    <color name="noxs_text_dim">#FFAAAAAA</color>
+    <color name="noxs_primary_container">#FF171D22</color>
+    <color name="noxs_on_primary_container">#FFE7EDF0</color>
+    <color name="noxs_secondary">#FF89949D</color>
+    <color name="noxs_on_secondary">#FF080A0C</color>
+    <color name="noxs_secondary_container">#FF28312F</color>
+    <color name="noxs_on_secondary_container">#FFC7D1D6</color>
+    <color name="noxs_tertiary">#FF00BFA5</color>
+    <color name="noxs_on_tertiary">#FF00120E</color>
+    <color name="noxs_tertiary_container">#FF1A2025</color>
+    <color name="noxs_on_tertiary_container">#FFE7EDF0</color>
+    <color name="noxs_text">#FFE7EDF0</color>
+    <color name="noxs_text_dim">#FF89949D</color>
+    <!-- Secondary brand green (dashboards, metric highlights, links) -->
+    <color name="noxs_green_secondary">#FF00BFA5</color>
+    <!-- Text on the secondary green -->
+    <color name="noxs_on_green_secondary">#FF00120E</color>
 
     <!-- Accent + semantic states -->
-    <color name="noxs_accent">#FF20D866</color>
+    <color name="noxs_accent">#FF20E879</color>
     <color name="noxs_on_accent">#FF04150A</color>
-    <color name="noxs_warning">#FFFFB020</color>
+    <color name="noxs_accent_dim">#FF14A85C</color>
+    <color name="noxs_warning">#FFFFB74D</color>
     <color name="noxs_error">#FFFF5252</color>
     <color name="noxs_on_error">#FF160505</color>
     <color name="noxs_error_container">#FF3A1414</color>
     <color name="noxs_on_error_container">#FFFFD9D9</color>
-    <color name="noxs_ok">#FF20D866</color>
-    <color name="noxs_warn">#FFFFB020</color>
-    <color name="noxs_outline">#FF6B6B6B</color>
-    <color name="noxs_outline_variant">#FF303030</color>
+    <color name="noxs_ok">#FF20E879</color>
+    <color name="noxs_warn">#FFFFB74D</color>
+    <color name="noxs_outline">#FF3E4A49</color>
+    <color name="noxs_outline_variant">#FF28312F</color>
     <!-- Setup console status indicator (matches the in-terminal ANSI palette) -->
-    <color name="noxs_status_ok">#FF20D866</color>
-    <color name="noxs_status_warn">#FFFFB020</color>
+    <color name="noxs_status_ok">#FF20E879</color>
+    <color name="noxs_status_warn">#FFFFB74D</color>
     <color name="noxs_status_err">#FFFF5252</color>
-    <!-- Settings redesign palette (dark navy cards, green accent) -->
-    <color name="settings_background">#FF050B14</color>
-    <color name="settings_card">#FF0D1725</color>
-    <color name="settings_elevated">#FF162335</color>
-    <color name="settings_accent">#FF16D66A</color>
-    <color name="settings_text">#FFF5F7FA</color>
-    <color name="settings_text_secondary">#FFA5B1C2</color>
-    <color name="settings_divider">#FF243347</color>
-    <color name="settings_disabled">#FF626B78</color>
-    <color name="settings_error">#FFFF5B67</color>
-    <color name="ic_launcher_background">#FF000000</color>
+    <!-- Settings redesign palette (unified Noxs surfaces, green accent) -->
+    <color name="settings_background">#FF080A0C</color>
+    <color name="settings_card">#FF111519</color>
+    <color name="settings_elevated">#FF1A2025</color>
+    <color name="settings_accent">#FF20E879</color>
+    <color name="settings_text">#FFE7EDF0</color>
+    <color name="settings_text_secondary">#FF89949D</color>
+    <color name="settings_divider">#FF28312F</color>
+    <color name="settings_disabled">#FF5E6A72</color>
+    <color name="settings_error">#FFFF5252</color>
+    <color name="ic_launcher_background">#FF080A0C</color>
 </resources>

@@ -73,12 +73,12 @@ class FloatingStatusPanel(context: Context) : LinearLayout(context) {
                 text = label
                 typeface = Typeface.MONOSPACE
                 textSize = 12f
-                setTextColor(0xFF8A94A0.toInt())
+                setTextColor(0xFF89949D.toInt())
             }
             val v = TextView(context).apply {
                 typeface = Typeface.MONOSPACE
                 textSize = 12f
-                setTextColor(0xFFE6E6E6.toInt())
+                setTextColor(0xFFE7EDF0.toInt())
                 maxLines = 1
             }
             row.addView(l, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 0.34f))
@@ -93,7 +93,7 @@ class FloatingStatusPanel(context: Context) : LinearLayout(context) {
 
         outputLine.typeface = Typeface.MONOSPACE
         outputLine.textSize = 11f
-        outputLine.setTextColor(0xFF9AA5B1.toInt())
+        outputLine.setTextColor(0xFF89949D.toInt())
         outputLine.maxLines = 2
         addView(outputLine)
 
@@ -106,14 +106,14 @@ class FloatingStatusPanel(context: Context) : LinearLayout(context) {
                 textSize = 12f
                 gravity = Gravity.CENTER
                 setPadding((12 * dp).toInt(), (6 * dp).toInt(), (12 * dp).toInt(), (6 * dp).toInt())
-                setTextColor(if (danger) 0xFFFF8A80.toInt() else 0xFF3DDC84.toInt())
+                setTextColor(if (danger) 0xFFFF5252.toInt() else 0xFF20E879.toInt())
                 minHeight = (48 * dp).toInt()
                 isFocusable = true
                 isClickable = true
                 contentDescription = label
                 val shape = GradientDrawable().apply {
                     cornerRadius = 16f * dp
-                    setColor(0xCC20262D.toInt())
+                    setColor(0xCC1A2025.toInt())
                     setStroke((1 * dp).toInt(), 0x55FFFFFF)
                 }
                 val mask = GradientDrawable().apply {
@@ -192,8 +192,8 @@ class FloatingStatusPanel(context: Context) : LinearLayout(context) {
         )
         background = GradientDrawable().apply {
             cornerRadius = 8f * resources.displayMetrics.density
-            setColor(0xFF1C232C.toInt())
-            setStroke((1 * resources.displayMetrics.density).toInt(), 0xFF3DDC84.toInt())
+            setColor(0xFF1A2025.toInt())
+            setStroke((1 * resources.displayMetrics.density).toInt(), 0xFF20E879.toInt())
         }
     }
 
@@ -226,11 +226,11 @@ class FloatingStatusPanel(context: Context) : LinearLayout(context) {
         }
 
         fun statusColor(status: NoxsActivityStatus): Int = when (status) {
-            NoxsActivityStatus.RUNNING, NoxsActivityStatus.STARTING -> 0xFF3DDC84.toInt()
-            NoxsActivityStatus.STOPPING, NoxsActivityStatus.STOPPED -> 0xFFFFD166.toInt()
-            NoxsActivityStatus.FAILED -> 0xFFFF8A80.toInt()
-            NoxsActivityStatus.COMPLETED -> 0xFF8A94A0.toInt()
-            NoxsActivityStatus.QUEUED -> 0xFF9AA5B1.toInt()
+            NoxsActivityStatus.RUNNING, NoxsActivityStatus.STARTING -> 0xFF20E879.toInt()
+            NoxsActivityStatus.STOPPING, NoxsActivityStatus.STOPPED -> 0xFFFFB74D.toInt()
+            NoxsActivityStatus.FAILED -> 0xFFFF5252.toInt()
+            NoxsActivityStatus.COMPLETED -> 0xFF89949D.toInt()
+            NoxsActivityStatus.QUEUED -> 0xFF89949D.toInt()
         }
     }
 }

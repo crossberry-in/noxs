@@ -41,7 +41,7 @@ class NoxsActivityAdapter(
         when (row) {
             is ActivityRow.Header -> {
                 holder.status.text = row.label
-                holder.status.setTextColor(0xFF8A94A0.toInt())
+                holder.status.setTextColor(0xFF89949D.toInt())
                 holder.title.text = ""
                 holder.meta1.text = ""
                 holder.meta2.text = ""

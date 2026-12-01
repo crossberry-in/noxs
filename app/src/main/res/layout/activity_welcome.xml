@@ -1,53 +1,516 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!--
+  NOXS LINUX home dashboard.
+  Section order: brand header (logo, product name, live network status,
+  settings shortcut) → system overview card (REAL CPU/RAM/Storage meters,
+  architecture + environment status chips) → sessions (live cards from the
+  session manager) → quick actions (all wired to existing screens).
+  All statistics come from the runtime: nothing here is fabricated.
+-->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/dashboard_scroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="32dp"
-    android:background="@color/noxs_background">
+    android:background="@color/noxs_background"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    android:overScrollMode="never">
 
-    <ImageView
-        android:layout_width="120dp"
-        android:layout_height="120dp"
-        android:src="@drawable/ic_noxs_logo"
-        android:contentDescription="@string/app_name" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/app_name"
-        style="@style/Text.Noxs.Title" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:gravity="center"
-        android:text="@string/app_tagline"
-        style="@style/Text.Noxs.Body" />
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_setup"
+    <LinearLayout
+        android:id="@+id/dashboard_root"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="48dp"
-        android:text="@string/welcome_setup" />
+        android:orientation="vertical">
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btn_terminal"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:enabled="false"
-        style="@style/Widget.Material3.Button.OutlinedButton"
-        android:text="@string/welcome_open_terminal" />
+        <!-- A. Brand header -->
+        <LinearLayout
+            android:id="@+id/dash_header"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@color/noxs_background"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="12dp">
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:text="@string/welcome_disclaimer"
-        style="@style/Text.Noxs.Body" />
-</LinearLayout>
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/ic_noxs_logo" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:letterSpacing="0.14"
+                android:text="@string/brand_noxs_linux"
+                android:textColor="@color/noxs_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <LinearLayout
+                android:id="@+id/network_chip"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:background="@drawable/bg_noxs_status_chip"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp">
+
+                <View
+                    android:id="@+id/network_dot"
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:background="@drawable/bg_noxs_brand_dot" />
+
+                <TextView
+                    android:id="@+id/network_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="@string/network_online"
+                    android:textColor="@color/noxs_text_dim"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/btn_header_settings"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_marginStart="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/title_settings"
+                android:padding="10dp"
+                android:src="@drawable/ic_settings_tune"
+                android:tint="@color/noxs_text_dim" />
+        </LinearLayout>
+
+        <!-- B. Content column -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="24dp">
+
+            <!-- B0. First-run CTA: no environment installed yet (hidden when ready) -->
+            <LinearLayout
+                android:id="@+id/cta_setup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_noxs_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="16dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/dashboard_env_not_installed"
+                        android:textColor="@color/noxs_text"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/app_tagline"
+                        android:textColor="@color/noxs_text_dim"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btn_cta_setup"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_pill_accent"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="@string/dashboard_env_cta"
+                    android:textColor="@color/noxs_on_accent"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- B1. System overview (real runtime data) -->
+            <LinearLayout
+                android:id="@+id/card_system"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_noxs_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/dashboard_system"
+                        android:textColor="@color/noxs_text"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/chip_arch"
+                        android:layout_width="wrap_content"
+                        android:layout_height="26dp"
+                        android:background="@drawable/bg_noxs_status_chip"
+                        android:fontFamily="monospace"
+                        android:gravity="center"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:textColor="@color/noxs_text_dim"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_nav_noxos"
+                        android:tint="@color/noxs_accent" />
+
+                    <TextView
+                        android:id="@+id/tv_env_status"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:textColor="@color/noxs_text_dim"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/chip_env_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="26dp"
+                        android:background="@drawable/bg_noxs_status_chip"
+                        android:fontFamily="monospace"
+                        android:gravity="center"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <!-- CPU meter -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="72dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/dashboard_cpu"
+                        android:textColor="@color/noxs_text_dim"
+                        android:textSize="12sp" />
+
+                    <ProgressBar
+                        android:id="@+id/meter_cpu"
+                        style="@android:style/Widget.Material.ProgressBar.Horizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="6dp"
+                        android:layout_gravity="center_vertical"
+                        android:layout_weight="1"
+                        android:max="100"
+                        android:maxHeight="6dp"
+                        android:minHeight="6dp"
+                        android:progressBackgroundTint="@color/noxs_elevated"
+                        android:progressTint="@color/noxs_accent" />
+
+                    <TextView
+                        android:id="@+id/tv_cpu_value"
+                        android:layout_width="46dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:fontFamily="monospace"
+                        android:gravity="end"
+                        android:textColor="@color/noxs_text"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- RAM meter -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="72dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/dashboard_ram"
+                        android:textColor="@color/noxs_text_dim"
+                        android:textSize="12sp" />
+
+                    <ProgressBar
+                        android:id="@+id/meter_mem"
+                        style="@android:style/Widget.Material.ProgressBar.Horizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="6dp"
+                        android:layout_gravity="center_vertical"
+                        android:layout_weight="1"
+                        android:max="100"
+                        android:maxHeight="6dp"
+                        android:minHeight="6dp"
+                        android:progressBackgroundTint="@color/noxs_elevated"
+                        android:progressTint="@color/noxs_green_secondary" />
+
+                    <TextView
+                        android:id="@+id/tv_mem_value"
+                        android:layout_width="86dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:fontFamily="monospace"
+                        android:gravity="end"
+                        android:textColor="@color/noxs_text"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Storage meter (usage toward the configured warning threshold) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="72dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/dashboard_storage"
+                        android:textColor="@color/noxs_text_dim"
+                        android:textSize="12sp" />
+
+                    <ProgressBar
+                        android:id="@+id/meter_storage"
+                        style="@android:style/Widget.Material.ProgressBar.Horizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="6dp"
+                        android:layout_gravity="center_vertical"
+                        android:layout_weight="1"
+                        android:max="100"
+                        android:maxHeight="6dp"
+                        android:minHeight="6dp"
+                        android:progressBackgroundTint="@color/noxs_elevated"
+                        android:progressTint="@color/noxs_tertiary" />
+
+                    <TextView
+                        android:id="@+id/tv_storage_value"
+                        android:layout_width="86dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:fontFamily="monospace"
+                        android:gravity="end"
+                        android:textColor="@color/noxs_text"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- B2. Sessions -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/dashboard_sessions"
+                    android:textColor="@color/noxs_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btn_new_session_dash"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:background="@drawable/bg_pill_accent"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="@string/dashboard_new_session"
+                    android:textColor="@color/noxs_on_accent"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/sessions_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/tv_sessions_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_noxs_card"
+                android:gravity="center"
+                android:padding="20dp"
+                android:text="@string/dashboard_sessions_empty"
+                android:textColor="@color/noxs_text_dim"
+                android:textSize="13sp" />
+
+            <!-- B3. Quick actions -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="@string/dashboard_quick_actions"
+                android:textColor="@color/noxs_text"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/qa_terminal"
+                    style="@style/TileButton">
+                    <ImageView
+                        style="@style/TileIcon"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_nav_terminal" />
+                    <TextView
+                        style="@style/TileLabel"
+                        android:text="@string/nav_terminal" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/qa_files"
+                    style="@style/TileButton">
+                    <ImageView
+                        style="@style/TileIcon"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_nav_files" />
+                    <TextView
+                        style="@style/TileLabel"
+                        android:text="@string/nav_files" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/qa_packages"
+                    style="@style/TileButton">
+                    <ImageView
+                        style="@style/TileIcon"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_nav_packages" />
+                    <TextView
+                        style="@style/TileLabel"
+                        android:text="@string/nav_packages" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/qa_editor"
+                    style="@style/TileButton">
+                    <ImageView
+                        style="@style/TileIcon"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_nav_editor" />
+                    <TextView
+                        style="@style/TileLabel"
+                        android:text="@string/nav_editor" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/qa_processes"
+                    style="@style/TileButton">
+                    <ImageView
+                        style="@style/TileIcon"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_nav_processes" />
+                    <TextView
+                        style="@style/TileLabel"
+                        android:text="@string/nav_processes" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/qa_plugins"
+                    style="@style/TileButton">
+                    <ImageView
+                        style="@style/TileIcon"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_nav_plugins" />
+                    <TextView
+                        style="@style/TileLabel"
+                        android:text="@string/nav_plugins" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/qa_activity"
+                    style="@style/TileButton">
+                    <ImageView
+                        style="@style/TileIcon"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_nav_activity" />
+                    <TextView
+                        style="@style/TileLabel"
+                        android:text="@string/title_activity_center" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/qa_diagnostics"
+                    style="@style/TileButton">
+                    <ImageView
+                        style="@style/TileIcon"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_nav_diagnostics" />
+                    <TextView
+                        style="@style/TileLabel"
+                        android:text="@string/nav_diagnostics" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

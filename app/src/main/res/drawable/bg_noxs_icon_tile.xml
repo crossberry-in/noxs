@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Square icon tile for tool badges: 12dp radius, #1A2025 fill -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/noxs_elevated" />
+    <stroke android:width="1dp" android:color="@color/noxs_border" />
+    <corners android:radius="12dp" />
+</shape>

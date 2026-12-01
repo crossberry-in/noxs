@@ -28,16 +28,16 @@ import com.crossberry.noxs.R
 object SettingsWidgets {
 
     // ------------------------------------------------------------- palette
-    // Settings design system (spec §1) — mirrors res/values/colors.xml.
-    private val BG = 0xFF050B14.toInt()
-    private val CARD = 0xFF0D1725.toInt()
-    private val ELEVATED = 0xFF162335.toInt()
-    private val ACCENT = 0xFF16D66A.toInt()
-    private val TEXT = 0xFFF5F7FA.toInt()
-    private val TEXT_SECONDARY = 0xFFA5B1C2.toInt()
-    private val DIVIDER = 0xFF243347.toInt()
-    private val DISABLED = 0xFF626B78.toInt()
-    private val ERROR = 0xFFFF5B67.toInt()
+    // Noxs design system — mirrors res/values/colors.xml (NOXS LINUX palette).
+    private val BG = 0xFF080A0C.toInt()
+    private val CARD = 0xFF111519.toInt()
+    private val ELEVATED = 0xFF1A2025.toInt()
+    private val ACCENT = 0xFF20E879.toInt()
+    private val TEXT = 0xFFE7EDF0.toInt()
+    private val TEXT_SECONDARY = 0xFF89949D.toInt()
+    private val DIVIDER = 0xFF28312F.toInt()
+    private val DISABLED = 0xFF5E6A72.toInt()
+    private val ERROR = 0xFFFF5252.toInt()
     private val RIPPLE = 0x24FFFFFF
 
     const val CARD_RADIUS_DP = 16

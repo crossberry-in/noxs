@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Noxs design tokens: 4dp spacing scale + shape radius system.
+  Cards 16dp · buttons 12dp · dialogs 20dp · small controls 10dp.
+-->
+<resources>
+    <!-- Spacing scale (4dp) -->
+    <dimen name="noxs_space_xs">4dp</dimen>
+    <dimen name="noxs_space_sm">8dp</dimen>
+    <dimen name="noxs_space_md">12dp</dimen>
+    <dimen name="noxs_space_lg">16dp</dimen>
+    <dimen name="noxs_space_xl">24dp</dimen>
+    <dimen name="noxs_space_xxl">32dp</dimen>
+
+    <!-- Shape radii -->
+    <dimen name="noxs_radius_control">10dp</dimen>
+    <dimen name="noxs_radius_button">12dp</dimen>
+    <dimen name="noxs_radius_card">16dp</dimen>
+    <dimen name="noxs_radius_dialog">20dp</dimen>
+
+    <!-- Component metrics -->
+    <dimen name="noxs_touch_target">48dp</dimen>
+    <dimen name="noxs_header_height">52dp</dimen>
+    <dimen name="noxs_toolbar_height">44dp</dimen>
+    <dimen name="noxs_bottom_nav_height">56dp</dimen>
+    <dimen name="noxs_icon_tile">42dp</dimen>
+</resources>

@@ -22,20 +22,20 @@ data class TerminalTheme(
     val linkColor: Int
 ) {
     companion object {
-        /** Classic Noxs console: near-black with soft light text. */
+        /** Classic Noxs console: workstation canvas with soft light text. */
         val NOXS_DARK = TerminalTheme(
             key = "noxs_dark", label = "Noxs Dark",
-            defaultFg = 0xffe6e6e6.toInt(), defaultBg = 0xff101010.toInt(),
-            selectionColor = 0x667f7f7f, cursorColor = 0xffe2e2e2.toInt(),
-            linkColor = 0xffbdbdbd.toInt()
+            defaultFg = 0xffe7edf0.toInt(), defaultBg = 0xff0d1013.toInt(),
+            selectionColor = 0x667f7f7f, cursorColor = 0xff20e879.toInt(),
+            linkColor = 0xff00bfa5.toInt()
         )
 
         /** Pure black console (OLED-friendly). */
         val BLACK = TerminalTheme(
             key = "black", label = "Black",
-            defaultFg = 0xffe8e8e8.toInt(), defaultBg = 0xff000000.toInt(),
-            selectionColor = 0x5c5c8a8a, cursorColor = 0xfff2f2f2.toInt(),
-            linkColor = 0xff9ece6a.toInt()
+            defaultFg = 0xffe7edf0.toInt(), defaultBg = 0xff000000.toInt(),
+            selectionColor = 0x5c5c8a8a, cursorColor = 0xff20e879.toInt(),
+            linkColor = 0xff00bfa5.toInt()
         )
 
         /** Higher contrast than the default, helpful in daylight. */

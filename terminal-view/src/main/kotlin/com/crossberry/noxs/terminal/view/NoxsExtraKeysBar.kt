@@ -1,7 +1,12 @@
 /*
- * Noxs terminal-view — two-row, Termux-style terminal key strip with modifier
+ * Noxs terminal-view — modern two-row terminal key strip with modifier
  * latches. Row layout: ESC TAB / - HOME ↑ END and CTRL ALT ← ↓ → PGUP PGDN;
- * legacy quick keys remain reachable by horizontal scrolling the first row.
+ * convenience keys (^C ^L | ~) remain reachable by horizontal scrolling.
+ *
+ * Redesigned for the NOXS LINUX design system: rounded 10dp keys, clear
+ * pressed states (scale + ripple), optional haptic feedback, and 48dp-class
+ * touch targets. Escape sequences are unchanged — every key goes through the
+ * same TerminalView send paths as before.
  */
 package com.crossberry.noxs.terminal.view
 
@@ -13,7 +18,9 @@ import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
 import android.util.AttributeSet
 import android.view.Gravity
+import android.view.HapticFeedbackConstants
 import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.View
 import android.widget.Button
 import android.widget.FrameLayout
@@ -27,14 +34,16 @@ class NoxsExtraKeysBar @JvmOverloads constructor(
 
     private companion object {
         // Noxs design system (kept literal: this module has no app resources).
-        private val PANEL = 0xFF111111.toInt()
-        private val KEY = 0xFF222222.toInt()
-        private val KEY_BORDER = 0xFF303030.toInt()
-        private val KEY_TEXT = 0xFFFFFFFF.toInt()
-        private val ACCENT = 0xFF20D866.toInt()
+        // Mirror of res/values/colors.xml — NOXS LINUX premium palette.
+        private val PANEL = 0xFF171D22.toInt()      // secondary surface
+        private val KEY = 0xFF1A2025.toInt()        // elevated surface
+        private val KEY_BORDER = 0xFF28312F.toInt() // border
+        private val KEY_TEXT = 0xFFE7EDF0.toInt()   // primary text
+        private val ACCENT = 0xFF20E879.toInt()     // primary green
         private val ON_ACCENT = 0xFF04150A.toInt()
         private const val CORE_COLUMNS = 7
         private const val KEY_GAP_DP = 4
+        private const val KEY_RADIUS_DP = 10
     }
 
     private val firstRow = LinearLayout(context).apply {
@@ -52,10 +61,13 @@ class NoxsExtraKeysBar @JvmOverloads constructor(
 
     var terminalView: TerminalView? = null
 
+    /** Optional haptic feedback (wired from the app Keyboard settings). */
+    var hapticFeedbackEnabled: Boolean = true
+
     init {
         orientation = VERTICAL
         setBackgroundColor(PANEL)
-        setPadding(dp(4), dp(4), dp(4), dp(4))
+        setPadding(dp(6), dp(4), dp(6), dp(4))
         addView(firstRowScroll, LayoutParams(LayoutParams.MATCH_PARENT, 0, 1f))
         addView(secondRowScroll, LayoutParams(LayoutParams.MATCH_PARENT, 0, 1f))
 
@@ -105,7 +117,11 @@ class NoxsExtraKeysBar @JvmOverloads constructor(
 
     private fun addKey(row: LinearLayout, label: String, action: () -> Unit): Button {
         val button = makeButton(label, latched = false).apply {
-            setOnClickListener { action() }
+            setOnClickListener {
+                performHapticIfEnabled()
+                action()
+            }
+            attachPressAnimation(this)
         }
         coreButtons += button
         attach(row, button)
@@ -115,12 +131,14 @@ class NoxsExtraKeysBar @JvmOverloads constructor(
     private fun addLatch(row: LinearLayout, label: String) {
         val button = makeButton(label, latched = false).apply {
             setOnClickListener {
+                performHapticIfEnabled()
                 when (label) {
                     "CTRL" -> terminalView?.let { it.ctrlLatch = !it.ctrlLatch }
                     "ALT" -> terminalView?.let { it.altLatch = !it.altLatch }
                 }
                 refreshLatches()
             }
+            attachPressAnimation(this)
         }
         latchButtons[label] = button
         coreButtons += button
@@ -131,6 +149,25 @@ class NoxsExtraKeysBar @JvmOverloads constructor(
         row.addView(button, LinearLayout.LayoutParams(dp(48), LayoutParams.MATCH_PARENT).apply {
             marginEnd = dp(KEY_GAP_DP)
         })
+    }
+
+    /** Subtle press feedback: keys shrink slightly while touched. */
+    private fun attachPressAnimation(button: Button) {
+        button.setOnTouchListener { view, event ->
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> view.animate().scaleX(0.94f).scaleY(0.94f)
+                    .setDuration(60L).start()
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL ->
+                    view.animate().scaleX(1f).scaleY(1f).setDuration(110L).start()
+            }
+            false // let the click handler still fire
+        }
+    }
+
+    private fun performHapticIfEnabled() {
+        if (hapticFeedbackEnabled) {
+            performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+        }
     }
 
     private fun makeButton(label: String, latched: Boolean): Button = Button(context).apply {
@@ -165,11 +202,11 @@ class NoxsExtraKeysBar @JvmOverloads constructor(
 
     private fun keyBackground(latched: Boolean): RippleDrawable {
         val shape = GradientDrawable().apply {
-            cornerRadius = dp(7).toFloat()
+            cornerRadius = dp(KEY_RADIUS_DP).toFloat()
             setColor(if (latched) ACCENT else KEY)
             if (!latched) setStroke(dp(1), KEY_BORDER)
         }
-        return RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), shape, null)
+        return RippleDrawable(ColorStateList.valueOf(0x2AFFFFFF), shape, null)
     }
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
