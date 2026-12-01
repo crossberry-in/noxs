@@ -519,12 +519,17 @@ class TerminalActivity : AppCompatActivity(), TerminalSessionClient {
         )
         items.forEach { item ->
             val isActive = item === active
-            item.findViewById<ImageView>(R.id.nav_bottom_icon)?.setColorFilter(
-                ContextCompat.getColor(this, if (isActive) R.color.noxs_accent else R.color.noxs_text_dim)
-            )
-            item.findViewById<TextView>(R.id.nav_bottom_label)?.setTextColor(
-                ContextCompat.getColor(this, if (isActive) R.color.noxs_accent else R.color.noxs_text_dim)
-            )
+            // Each nav row is an ImageView (icon) followed by a TextView (label).
+            for (i in 0 until item.childCount) {
+                when (val child = item.getChildAt(i)) {
+                    is ImageView -> child.setColorFilter(
+                        ContextCompat.getColor(this, if (isActive) R.color.noxs_accent else R.color.noxs_text_dim)
+                    )
+                    is TextView -> child.setTextColor(
+                        ContextCompat.getColor(this, if (isActive) R.color.noxs_accent else R.color.noxs_text_dim)
+                    )
+                }
+            }
         }
     }
 

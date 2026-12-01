@@ -465,12 +465,12 @@
                 android:id="@+id/nav_bottom_terminal"
                 style="@style/Text.Noxs.BottomNav">
                 <ImageView
-                    android:id="@+id/nav_bottom_icon"
+                    android:id="@+id/nav_icon_terminal"
                     style="@style/Text.Noxs.BottomNavIcon"
                     android:src="@drawable/ic_nav_terminal"
                     android:contentDescription="@string/nav_terminal" />
                 <TextView
-                    android:id="@+id/nav_bottom_label"
+                    android:id="@+id/nav_label_terminal"
                     style="@style/Text.Noxs.BottomNavLabel"
                     android:text="@string/bottom_nav_terminal" />
             </LinearLayout>
@@ -479,12 +479,12 @@
                 android:id="@+id/nav_bottom_sessions"
                 style="@style/Text.Noxs.BottomNav">
                 <ImageView
-                    android:id="@+id/nav_bottom_icon"
+                    android:id="@+id/nav_icon_sessions"
                     style="@style/Text.Noxs.BottomNavIcon"
                     android:src="@drawable/ic_nav_users"
                     android:contentDescription="@string/bottom_nav_sessions" />
                 <TextView
-                    android:id="@+id/nav_bottom_label"
+                    android:id="@+id/nav_label_sessions"
                     style="@style/Text.Noxs.BottomNavLabel"
                     android:text="@string/bottom_nav_sessions" />
             </LinearLayout>
@@ -493,12 +493,12 @@
                 android:id="@+id/nav_bottom_tools"
                 style="@style/Text.Noxs.BottomNav">
                 <ImageView
-                    android:id="@+id/nav_bottom_icon"
+                    android:id="@+id/nav_icon_tools"
                     style="@style/Text.Noxs.BottomNavIcon"
                     android:src="@drawable/ic_nav_packages"
                     android:contentDescription="@string/bottom_nav_tools" />
                 <TextView
-                    android:id="@+id/nav_bottom_label"
+                    android:id="@+id/nav_label_tools"
                     style="@style/Text.Noxs.BottomNavLabel"
                     android:text="@string/bottom_nav_tools" />
             </LinearLayout>
@@ -507,12 +507,12 @@
                 android:id="@+id/nav_bottom_settings"
                 style="@style/Text.Noxs.BottomNav">
                 <ImageView
-                    android:id="@+id/nav_bottom_icon"
+                    android:id="@+id/nav_icon_settings"
                     style="@style/Text.Noxs.BottomNavIcon"
                     android:src="@drawable/ic_nav_settings"
                     android:contentDescription="@string/bottom_nav_settings" />
                 <TextView
-                    android:id="@+id/nav_bottom_label"
+                    android:id="@+id/nav_label_settings"
                     style="@style/Text.Noxs.BottomNavLabel"
                     android:text="@string/bottom_nav_settings" />
             </LinearLayout>
