@@ -62,7 +62,7 @@ class NoxsExtraKeysBar @JvmOverloads constructor(
     var terminalView: TerminalView? = null
 
     /** Optional haptic feedback (wired from the app Keyboard settings). */
-    var hapticFeedbackEnabled: Boolean = true
+    var hapticFeedback: Boolean = true
 
     init {
         orientation = VERTICAL
@@ -165,7 +165,7 @@ class NoxsExtraKeysBar @JvmOverloads constructor(
     }
 
     private fun performHapticIfEnabled() {
-        if (hapticFeedbackEnabled) {
+        if (hapticFeedback) {
             performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
         }
     }

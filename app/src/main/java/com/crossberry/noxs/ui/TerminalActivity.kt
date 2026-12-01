@@ -273,7 +273,7 @@ class TerminalActivity : AppCompatActivity(), TerminalSessionClient {
         binding.extraKeys.terminalView = binding.terminal
         // Keyboard haptics: optional, off by default kept ON here to match the
         // settings default; applied live when the setting changes (onResume).
-        binding.extraKeys.hapticFeedbackEnabled =
+        binding.extraKeys.hapticFeedback =
             getSharedPreferences(PREFS_SETTINGS, Context.MODE_PRIVATE).getBoolean(PREF_HAPTIC_KEYS, true)
 
         // Terminal UX upgrade: persisted settings, search, indicator
@@ -829,7 +829,7 @@ class TerminalActivity : AppCompatActivity(), TerminalSessionClient {
     override fun onStart() {
         super.onStart()
         // Re-read keyboard haptics so Settings changes apply without restart.
-        binding.extraKeys.hapticFeedbackEnabled =
+        binding.extraKeys.hapticFeedback =
             getSharedPreferences(PREFS_SETTINGS, Context.MODE_PRIVATE).getBoolean(PREF_HAPTIC_KEYS, true)
         if (::storageBridge.isInitialized && paths.isInstalled()) {
             startStorageObserver()
